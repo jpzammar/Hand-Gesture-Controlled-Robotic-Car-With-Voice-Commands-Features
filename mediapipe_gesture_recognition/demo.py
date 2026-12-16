@@ -19,7 +19,7 @@ RunningMode = mp.tasks.vision.RunningMode
 Image = mp.Image
 
 
-ESP_IP = "192.168.1.7"
+ESP_IP = "YOUR_ESP_IP"
 
 last_sent_gesture = None
 
