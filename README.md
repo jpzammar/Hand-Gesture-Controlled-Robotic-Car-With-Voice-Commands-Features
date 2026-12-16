@@ -3,7 +3,10 @@
 A robotic car controlled by webcam-based hand gestures and spoken commands. The system combines Python, MediaPipe, OpenCV, and an ESP8266 with front/rear obstacle detection, three speed settings, headlights, brake lights, and an audible alarm.
 The ESP8266 controls the motors, lights, and buzzer through a PCA9685 module. Front and rear ultrasonic sensors provide obstacle detection during forward and reverse movement.
 
-<!-- Add a demo-video link here when available, followed by a photo of the assembled robot. -->
+**Presentation + Demo Video :**
+
+https://youtu.be/00E_2Nllarg
+
 
 ## Features
 
