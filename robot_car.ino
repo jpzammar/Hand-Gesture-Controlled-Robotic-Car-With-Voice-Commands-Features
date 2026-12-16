@@ -4,8 +4,8 @@
 #include <Wire.h>
 #include <Adafruit_PWMServoDriver.h>
 
-const char* ssid = "409";
-const char* password = "409409409";
+const char* ssid = "YOUR_WIFI_NAME";
+const char* password = "YOUR_WIFI_PASSWORD";
 unsigned long alarmStart = 0;
 bool alarmActive = false;
 
