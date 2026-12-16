@@ -1,6 +1,9 @@
-# Hand-Gesture-Controlled-Robotic-Car-With-Voice-Commands-Features
-ESP8266 robot car controlled by hand gestures and voice commands using Python, MediaPipe, and OpenCV, with ultrasonic obstacle detection, adjustable speed, lights, and a buzzer alarm.
+# Hand Gesture and Voice Controlled Robotic Car
+
+A robotic car controlled by webcam-based hand gestures and spoken commands. The system combines Python, MediaPipe, OpenCV, and an ESP8266 with front/rear obstacle detection, three speed settings, headlights, brake lights, and an audible alarm.
 The ESP8266 controls the motors, lights, and buzzer through a PCA9685 module. Front and rear ultrasonic sensors provide obstacle detection during forward and reverse movement.
+
+<!-- Add a demo-video link here when available, followed by a photo of the assembled robot. -->
 
 ## Features
 
@@ -29,8 +32,8 @@ The laptop and ESP8266 must be on the same reachable local network. Internet acc
 | --- | --- |
 | ESP8266 NodeMCU | Wi-Fi communication and embedded control |
 | PCA9685 PWM module | Motor driver and accessory control signals |
-| Dual H-bridge motor driver | Drives the two DC motors; the firmware uses two direction inputs and one enable input per motor |
-| Two DC motors and robot chassis | Movement and steering |
+| Dual H-bridge motor driver | Drives motor channels A and B; the firmware uses two direction inputs and one enable input per channel |
+| DC motors and robot chassis | Movement and steering through motor channels A and B |
 | Two ultrasonic distance sensors | Front and rear obstacle detection |
 | Front LEDs | Voice-controlled headlights |
 | Rear LEDs | Brake indication |
@@ -71,7 +74,7 @@ Use a common ground between the controller, PCA9685, motor driver, and sensors. 
 
 ## Repository Organization
 
-The following layout is suggested for publishing the supplied code. The firmware and voice script were supplied together in a text file and should be saved as separate files using the names below. The gesture folder already contains `demo.py`, the model, requirements, and its upstream license.
+The repository separates ESP8266 firmware, voice control, and gesture recognition. The gesture model and upstream license are included alongside the gesture script.
 
 | Path | Contents |
 | --- | --- |
@@ -79,8 +82,8 @@ The following layout is suggested for publishing the supplied code. The firmware
 | `firmware/robot_car/robot_car.ino` | ESP8266 Arduino sketch |
 | `voice_control.py` | Python voice recognition script |
 | `mediapipe_gesture_recognition/demo.py` | Gesture recognition and HTTP commands |
-| `mediapipe_gesture_recognition/gesture_recognizer.task` | Gesture recognition model included in the supplied archive |
-| `mediapipe_gesture_recognition/requirements.txt` | Original gesture dependencies |
+| `mediapipe_gesture_recognition/gesture_recognizer.task` | Local gesture recognition model |
+| `mediapipe_gesture_recognition/requirements.txt` | Pinned MediaPipe and NumPy dependencies |
 | `mediapipe_gesture_recognition/LICENSE.txt` | Upstream gesture demo license |
 
 ## Setup
@@ -104,7 +107,7 @@ Use a 2.4 GHz Wi-Fi network supported by the ESP8266. Replace personal Wi-Fi cre
 
 ### 2. Prepare Python
 
-Use **Python 3.10**, matching the supplied gesture project. Run these commands from the repository root.
+Use **Python 3.10** for the documented setup. Run these commands from the repository root.
 
 Create a virtual environment:
 
@@ -138,7 +141,7 @@ python -m pip install -r mediapipe_gesture_recognition/requirements.txt
 python -m pip install opencv-contrib-python==4.11.0.86 SpeechRecognition requests PyAudio
 ```
 
-The supplied gesture requirements pin `mediapipe==0.10.21` and `numpy==1.26.4`. The OpenCV version above matches the environment included in the archive. PyAudio provides microphone access and may require platform-specific PortAudio dependencies if installation fails.
+The gesture requirements pin `mediapipe==0.10.21` and `numpy==1.26.4`. The installation commands above also install OpenCV and the packages needed for voice control. PyAudio provides microphone access and may require platform-specific PortAudio dependencies if installation fails.
 
 Keep `gesture_recognizer.task` beside `demo.py`; the script locates it relative to its own directory.
 
@@ -240,9 +243,20 @@ All routes below are used with HTTP GET requests.
 
 For initial testing, raise the wheels off the ground and verify motor directions, braking, sensors, and controls before driving.
 
+## Troubleshooting
+
+| Problem | Check |
+| --- | --- |
+| ESP8266 remains at `Connecting` | Confirm the Wi-Fi credentials and a reachable 2.4 GHz network. |
+| `/test` does not respond | Confirm the current IP in Serial Monitor, that the laptop is on the same reachable network, and that the network does not isolate clients. |
+| Python reports a missing model | Keep `gesture_recognizer.task` in the same folder as `demo.py`. |
+| Webcam cannot open | Close other applications using it, check camera permissions, and verify the camera index in `demo.py`. |
+| Voice input does not work | Check microphone access, the selected input device, PyAudio installation, and internet connectivity. |
+| Gesture does not restart motion after voice stop | Show a different recognized gesture first; the script transmits only gesture changes. |
+| Motor directions are incorrect | Check motor wiring and channel assignments with the wheels raised. |
 
 ## Acknowledgments
 
-The gesture recognition component adapts the [MediaPipe Gesture Recognizer demo by jrmusan](https://github.com/jrmusan/mediapipe_gesture_recognition). The included upstream demo is distributed under the Apache License 2.0; retain its `LICENSE.txt` and applicable notices when publishing adapted files.
+The gesture recognition component adapts the [MediaPipe Gesture Recognizer demo by jrmusan](https://github.com/jrmusan/mediapipe_gesture_recognition). The upstream demo is distributed under the Apache License 2.0; its `LICENSE.txt` is included in `mediapipe_gesture_recognition/`. Retain that license and applicable notices when redistributing adapted files.
 
 Computer vision uses MediaPipe and OpenCV. Voice recognition uses the Python SpeechRecognition library with its Google recognizer, and the firmware uses the Adafruit PWM Servo Driver library.
