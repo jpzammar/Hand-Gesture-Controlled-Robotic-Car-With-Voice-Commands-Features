@@ -3,10 +3,7 @@
 A robotic car controlled by webcam-based hand gestures and spoken commands. The system combines Python, MediaPipe, OpenCV, and an ESP8266 with front/rear obstacle detection, three speed settings, headlights, brake lights, and an audible alarm.
 The ESP8266 controls the motors, lights, and buzzer through a PCA9685 module. Front and rear ultrasonic sensors provide obstacle detection during forward and reverse movement.
 
-**Presentation + Demo Video :**
-
-https://youtu.be/00E_2Nllarg
-
+<!-- Add a demo-video link here when available, followed by a photo of the assembled robot. -->
 
 ## Features
 
@@ -41,8 +38,20 @@ The laptop and ESP8266 must be on the same reachable local network. Internet acc
 | Front LEDs | Voice-controlled headlights |
 | Rear LEDs | Brake indication |
 | Buzzer | Voice-triggered alarm |
-| Suitable power supply | Powers the motors and electronics |
+| MB102-style breadboard power supply module, set to 5 V | Provides a regulated 5 V rail for the electronics |
+| 9 V battery and snap-to-barrel connector | Supplies the breadboard power module |
+| Motor power supply | Powers the motors through the motor driver |
 | Laptop with webcam and microphone | Gesture and voice recognition |
+
+### Power Supply
+
+A 9 V battery connects to the MB102-style breadboard power supply module through a snap-to-barrel connector. The module is configured to provide a regulated **5 V** rail for the electronics.
+
+Connect each component through its appropriate supply input and use the voltage required by that component. The ESP8266 uses 3.3 V logic; a 5 V power rail does not make its GPIO pins 5 V tolerant.
+
+Motor power is supplied through the motor driver's motor-supply input. Select the motor-supply voltage to match the motors and driver; the exact motor battery specification is not documented here. The motors must not be powered directly from the PCA9685 outputs.
+
+The power module, ESP8266, PCA9685, motor driver, and sensors share a **common ground**, including the negative terminal of any separate motor supply.
 
 ### ESP8266 Connections
 
