@@ -1,7 +1,7 @@
 import speech_recognition as sr
 import requests
 
-ESP_IP = "192.168.1.7"
+ESP_IP = "YOUR_ESP_IP"
 
 
 recognizer = sr.Recognizer()
